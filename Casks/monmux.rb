@@ -8,11 +8,11 @@ cask "monmux" do
     end
   end
 
-  version "0.9.2"
+  version "0.10.0"
 
   on_macos do
     on_arm do
-      sha256 "5acd5b7653a03bf42635e696a584768cd4f2b52746a37cb34ca26d04f51ddc89"
+      sha256 "2424c1c6bbe09659e36cb8693e31f7e630a4449c5edf64bd13b5b8ae5884fc13"
       url "https://github.com/leinardi/monmux/releases/download/v#{version}/monmux_#{version}_darwin_arm64.tar.gz"
     end
   end
