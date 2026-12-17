@@ -28,6 +28,6 @@ commit lands on `main` as it is.
 ## License headers
 
 A new shell script, Ruby or Python file, or repository-local make file carries the MIT header, with
-the year of its first commit; copy it from `scripts/check-license-headers.sh`, which the
-`check-license-headers` pre-commit hook runs. The generated casks and the files fetched from
-make-common are exempt.
+the year of its first commit; copy it from the `Makefile`. The `check-license-headers` pre-commit
+hook, configured in `.license-headers.conf`, fails on one without it. The generated casks and the
+files fetched from make-common are exempt.
