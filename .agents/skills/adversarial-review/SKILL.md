@@ -71,7 +71,7 @@ workflow jobs and docs that depend on it.
   rules (monmux derives its version from them). A cask fix typed `chore` or `ci` in the producer
   never reaches the tap: report it against the producer. Every commit lands as it is (merge
   commits), so check each one, not just the pull request title.
-- **A meta-check that can no longer fail:** `scripts/check-license-headers.sh`, the `ci-result`
+- **A meta-check that can no longer fail:** the `check-license-headers` hook, the `ci-result`
   `jq` filter and the tap-equals-checkout assertion in `cask-audit` guard claims nothing else
   checks. Break the guarded thing once (a tracked `.rb` outside `Casks/` without the header, a
   `NEEDS` JSON with a failed `pre-commit-all` on a pull request, a tap left at another commit) and

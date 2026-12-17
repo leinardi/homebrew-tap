@@ -15,7 +15,6 @@ make check                       # pre-commit on all files: the local gate, same
 make check-stage                 # pre-commit on the staging area only
 make pre-commit-install          # install the pre-commit and commit-msg hooks
 make mk-common-update            # refresh the shared make-common snippets
-scripts/check-license-headers.sh # the license-header check alone (also a pre-commit hook)
 ```
 
 The Makefile pulls shared snippets from `leinardi/make-common@v1` into `.mk/` on first run. To
@@ -77,7 +76,7 @@ Run before considering an edit done. `make check` applies to every row.
 | `.github/workflows/**` | `pre-commit run actionlint --all-files`; a `ci-result` change: replay its `jq` with a `NEEDS` JSON for a pull request, a push and a dispatch |
 | `.pre-commit-config.yaml` | `make check` (it is the change's own test) |
 | `Makefile` | `make help`, `make check` (checkmake) |
-| `scripts/check-license-headers.sh` | `scripts/check-license-headers.sh`; then break it once (a tracked `.rb` outside `Casks/` without the header) and see it fail |
+| `.license-headers.conf` | `pre-commit run check-license-headers --all-files --verbose`; then break it once (a tracked `.rb` outside `Casks/` without the header) and see it fail |
 | `.mk/*.mk`, `scripts/bootstrap-mk-common.sh` | never by hand: `make mk-common-update`, then `make help` |
 | `Casks/**`, `Formula/**` | never by hand: change the producing repository's generator; CI's `cask-audit` (macOS) audits the result |
 | `*.md`, `.agents/skills/**` | `make check`: markdownlint holds prose to 100 columns; tables, code blocks and headings are exempt |
@@ -86,10 +85,11 @@ Run before considering an edit done. `make check` applies to every row.
 
 Every tracked source file the tap owns (shell, Ruby and Python files, repository-local `.mk` files
 and the `Makefile`) carries the MIT header, dated with the year of the file's first commit;
-`scripts/check-license-headers.sh`, an always-run pre-commit hook, fails on any that lacks it. Copy
-the header from the script itself. Exempt: `Casks/` and `Formula/`, which the release pipelines
-rewrite (a header would be dropped on every release), and the files fetched from make-common, which
-carry make-common's own header. YAML, JSON and Markdown are never governed.
+`leinardi/make-common`'s `check-license-headers`, an always-run pre-commit hook configured in
+`.license-headers.conf`, fails on any that lacks it. Copy the header from the `Makefile`. Exempt:
+`Casks/` and `Formula/`, which the release pipelines rewrite (a header would be dropped on every
+release), and the files fetched from make-common, which carry make-common's own header. YAML, JSON
+and Markdown are never governed.
 
 ## Project skills
 
