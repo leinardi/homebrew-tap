@@ -10,8 +10,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# A pull request's newer push replaces its older run. Every other run has a group of its own:
+# GitHub keeps one pending run per group, so release pipelines pushing to main in quick succession
+# would otherwise cancel each other's pending runs, and a cask pushed in between would go unchecked.
 concurrency:
-  group: "${{ github.workflow }} @ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}"
+  group: "${{ github.workflow }} @ ${{ github.event_name == 'pull_request' && github.event.pull_request.head.label || github.run_id }}"
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Every job reads the repository and nothing else, unless it says otherwise below.
