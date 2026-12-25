@@ -49,7 +49,9 @@ workflow jobs and docs that depend on it.
 - **The bot's commit message stays conventional.** `chore(cask): <name> vX.Y.Z` from the generator's
   `commit_msg_template`.
 - **Workflows stay pinned and least-privilege.** `contents: read` at the top, extra permissions per
-  job with the reason; every action pinned to a full commit SHA with a `# vX.Y.Z` comment; inputs
+  job with the reason; every action pinned to a full commit SHA with a `# vX.Y.Z` comment (except
+  `leinardi/ai-code-review`, called at `@v1` in `ai-review.yaml`, which also runs on
+  `pull_request_target` and must never check out or run the pull request's code); inputs
   reach shell through `env:`. `cask-audit` must audit this checkout, never the published tap: the
   tap step asserts the tapped HEAD is the checkout's.
 
