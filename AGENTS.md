@@ -96,6 +96,28 @@ and Markdown are never governed.
 Skills live in `.agents/skills/` (symlinked as `.claude/skills`). Load `adversarial-review` for any
 review request ("review my diff", "is this ready to merge").
 
+## Pull request reviews
+
+[ai-code-review](https://github.com/leinardi/ai-code-review) reviews every pull request with Claude
+(`.github/workflows/ai-review.yaml`, settings in `.ai-code-review.yaml`; the versions on `main`
+count). The App `leinardi-ai-review-public` posts the results. It replaces CodeRabbit: do not comment
+`@coderabbitai` any more. A release pipeline's push opens no pull request, so it gets no review.
+
+- **It starts by itself** when a pull request is opened, marked ready or pushed to. Comment `/review`,
+  with nothing else in the comment, to get a review again or after a failed one. Every review uses the
+  maintainer's Claude plan, so push finished work, not every small step.
+- **One comment is the summary**, edited after each round: the result, the open findings and a prompt
+  with all of them. New findings on the diff also get inline comments. Older reviews are hidden.
+- **Check each finding against the code.** Fix it, or answer in its conversation why it does not hold:
+  the next round reads the answer. Conversations about fixed findings are resolved automatically.
+- **The check `ai-code-review (main)`** is green when the review found nothing blocking, yellow while
+  there is no result, and red for blocking findings or a failed review; its text gives the reason.
+  Nothing requires it (see Invariants), so do not merge before it is green.
+- **Approvals:** the App approves the maintainer's pull requests when nothing blocks them. It never
+  approves those of bots, such as Dependabot, or from forks: they get the comment, the check and,
+  where something blocks, a request for changes, and the maintainer decides. A fork's pull request
+  needs a `/review` from the maintainer for each commit.
+
 ## Commit messages
 
 All commits MUST be Conventional Commits 1.0.0 **with a scope**:

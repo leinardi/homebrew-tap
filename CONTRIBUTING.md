@@ -25,6 +25,9 @@ The `conventional-pre-commit` hook enforces this on `commit-msg`, and the `conve
 job checks every commit of a pull request. Pull requests are merged with merge commits, so every
 commit lands on `main` as it is.
 
+An automatic reviewer comments on pull requests. On one from a fork, a maintainer starts it. If one
+of its findings is wrong, say why in its conversation.
+
 ## License headers
 
 A new shell script, Ruby or Python file, or repository-local make file carries the MIT header, with

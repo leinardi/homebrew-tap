@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/leinardi/ai-code-review/v1/schema/settings.schema.json
+#
+# How https://github.com/leinardi/ai-code-review reviews the pull requests here. Only the version on
+# main counts. AGENTS.md ("Pull request reviews") says how to work with it.
+
+# The App approves or requests changes, and reports a check. Nothing requires that check here: the
+# default branch has no ruleset, so that nothing blocks a release pipeline's push (AGENTS.md).
+approve: true
+
+guidance:
+  - .agents/skills/adversarial-review/SKILL.md
+  - AGENTS.md
+
+instructions:
+  - text: |
+      CI runs the gates, so do not report missing evidence that they were run.
+  - text: |
+      These files are copies from make-common, where a change to them is made and reviewed. Report
+      only an edit that does not come from there, or what would break this repository.
+    paths:
+      - .mk/.mk-common-version
+      - .mk/help.mk
+      - .mk/pre-commit.mk
+      - scripts/bootstrap-mk-common.sh
+  - text: |
+      monmux no longer generates its cask with goreleaser's homebrew_casks, whatever the documents
+      and comments here say: its release workflow renders it with scripts/render-cask.sh from
+      packaging/homebrew/monmux.rb.in. Judge a cask, or a fix for one, against those.
+    paths:
+      - Casks/**
+
+# Nothing is excluded here, the casks included: they are small, and a pull request with nothing but
+# excluded files would stay blocked.
+
+skip:
+  titles: [WIP]
+
+related:
+  - repo: leinardi/monmux
+    why: >-
+      Its release workflow renders Casks/monmux.rb (scripts/render-cask.sh, from
+      packaging/homebrew/monmux.rb.in) and pushes it to main. Look there for any change to the cask,
+      to what its postflight does (docs/security.md) or to what a release pushes here.
+    clone: on-demand
+  - repos:
+      - leinardi/make-common
+      - leinardi/gh-reusable-workflows
+      - leinardi/gha-pre-commit-reviewdog-actions
+    why: >-
+      The make fragments and the license header hook, the pre-commit warm-up workflow and the
+      reviewdog actions of ci.yaml, pinned by version. Look there when a pin moves, or for the inputs
+      of a call.
+    clone: on-demand
